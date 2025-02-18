@@ -1,9 +1,9 @@
 # Firefly Setup
 This requires Firefly III to be set up and running. Please follow https://docs.firefly-iii.org/how-to/firefly-iii/installation/docker for instructions.
 You will need a Personal Access Token. In Firefly go to Options > Profile > OAuth > Create New Token
-Please save this token for later
+Please save this token for later.
 
-Please set up your Asset Accounts, Liabilities (optional), and Categories (if using ChatGPT, or transactionBypass. Emoji's are supported) before continuing.
+Please set up your Asset Accounts, Liabilities (optional), and Categories (if using ChatGPT, or transactionBypass. Emoji's are supported) before continuing. Please make a backup of your Firefly instance (including the database) before attempting to use this importer (just in case).
 
 
 # SimpleFIN Setup
@@ -15,6 +15,7 @@ Once you've got a SimpleFIN Access URL, make an HTTP GET Request to retrieve you
 This is optional, but without it categorization (This will use existing categories from Firefly) will not work and 'Destination Account' will default to (no name). This uses openai.GPT3Dot5TurboInstruct (gpt-3.5-turbo-instruct). You may be required to deposit $10 to access ChatGPT API Features.
 
 Set up an account and get an API key from https://openai.com/api/
+If you're using ChatGPT make sure to set up billing limits! https://platform.openai.com/settings/organization/limits
 
 
 # Importer Setup
@@ -50,12 +51,12 @@ config.yml is required if the account names on SimpleFIN do not match those on F
 **transactionBypass** (_optional_) - This allows you to customize transactions (all fields are optional). These transactions will not be processed through ChatGPT.
 ```
 - NAME OF TRANSACTION:                   # Name of the transaction coming from SimpleFIN
-        company: "GitHub"                # This is the 'Destination Account'
-        category: "Credit Card Payment"  # Category
-        source_account: "1"              # Source Account ID (optional)
-        destination_account: "25"        # Destination Account ID (optional)
-        type: "deposit"                  # Transaction Type (deposit, transfer, withdrawal) (optional)
-        skip: false                      # Should transaction be skipped (aka not added to Firefly) (optional)
+    company: "GitHub"                # This is the 'Destination Account'
+    category: "Credit Card Payment"  # Category
+    source_account: "1"              # Source Account ID (optional)
+    destination_account: "25"        # Destination Account ID (optional)
+    type: "deposit"                  # Transaction Type (deposit, transfer, withdrawal) (optional)
+    skip: false                      # Should transaction be skipped (aka not added to Firefly) (optional)
 ```
 
 **accounts** - This is where you link your SimpleFIN accounts to your FireFly accounts  
