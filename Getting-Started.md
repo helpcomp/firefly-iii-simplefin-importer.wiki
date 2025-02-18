@@ -3,7 +3,8 @@ This requires Firefly III to be set up and running. Please follow https://docs.f
 You will need a Personal Access Token. In Firefly go to Options > Profile > OAuth > Create New Token
 Please save this token for later
 
-Please set up your Asset Accounts, Liabilities (optional) before continuing.
+Please set up your Asset Accounts, Liabilities (optional), and Categories (if using ChatGPT, or transactionBypass. Emoji's are supported) before continuing.
+
 
 # SimpleFIN Setup
 You will need to have an Access URL from SimpleFIN and your banks set up in SimpleFIN. If you do not have SimpleFIN set up please follow https://beta-bridge.simplefin.org/info/developers for generating an access URL. You will also need to add your banks / financial institutions to SimpleFIN if you have not already done so.
@@ -11,7 +12,7 @@ You will need to have an Access URL from SimpleFIN and your banks set up in Simp
 Once you've got a SimpleFIN Access URL, make an HTTP GET Request to retrieve your account details `curl "${ACCESS_URL}/accounts"`. You will need the account IDs (Accounts --> ID) for each account you wish to pull data from [See [https://www.simplefin.org/protocol.html#get-data](https://www.simplefin.org/protocol.html#get-data) for an example response]. My account IDs start with 'ACT-' yours may just contain numbers.
 
 # ChatGPT Setup
-This is optional, but without it categorization will not work and 'Destination Account' will default to (no name). This uses openai.GPT3Dot5TurboInstruct (gpt-3.5-turbo-instruct). You may be required to deposit $10 to access ChatGPT API Features.
+This is optional, but without it categorization (This will use existing categories from Firefly) will not work and 'Destination Account' will default to (no name). This uses openai.GPT3Dot5TurboInstruct (gpt-3.5-turbo-instruct). You may be required to deposit $10 to access ChatGPT API Features.
 
 Set up an account and get an API key from https://openai.com/api/
 
@@ -46,7 +47,7 @@ config.yml is required if the account names on SimpleFIN do not match those on F
 ```ID: TYPE <reconciliation, withdrawal>```
 
 
-**transactionBypass** (_optional_) - This allows you to customize transactions (all fields are optional)
+**transactionBypass** (_optional_) - This allows you to customize transactions (all fields are optional). These transactions will not be processed through ChatGPT.
 ```
 - NAME OF TRANSACTION:                   # Name of the transaction coming from SimpleFIN
         company: "GitHub"                # This is the 'Destination Account'
