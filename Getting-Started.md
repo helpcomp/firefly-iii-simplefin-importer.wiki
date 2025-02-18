@@ -51,7 +51,7 @@ config.yml is required if the account names on SimpleFIN do not match those on F
 ```
 - NAME OF TRANSACTION:                   # Name of the transaction coming from SimpleFIN
         company: "GitHub"                # This is the 'Destination Account'
-        category: "Credit Card Payment"  # Category (Do not include Emoji's [🚗 Auto Payment] -> [Auto Payment])
+        category: "Credit Card Payment"  # Category
         source_account: "1"              # Source Account ID (optional)
         destination_account: "25"        # Destination Account ID (optional)
         type: "deposit"                  # Transaction Type (deposit, transfer, withdrawal) (optional)
