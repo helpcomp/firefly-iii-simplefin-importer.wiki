@@ -22,7 +22,9 @@ If you're using ChatGPT make sure to set up billing limits! https://platform.ope
 Once you have Firefly, SimpleFIN, and ChatGPT (optional) set up, we can now move onto this importer. You can either compile this code yourself using the Makefile, or run it in a docker container (Recommended). I use Docker Compose
 
 ### docker-compose.yml Example
-Please see .env.sample for all the environment variables and their descriptions
+Please see .env.sample for all the environment variables and their descriptions  
+  
+**You must build the image yourself using: docker compose build** Once I feel more confident that there's no big bugs, I will add to github docker registry.
 ```
 services:     
   simplefinbridgeexporter:
